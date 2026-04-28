@@ -62,13 +62,71 @@
 
 .status-item {
   display: flex;
-  justify-content: space-between; /* 左右对齐 */
-  align-items: center; /* 垂直居中 */
+  justify-content: space-between;
+  align-items: center;
   background-color: #f9f9f9;
   border: 1px solid #ddd;
   border-radius: 5px;
   padding: 10px;
   margin-bottom: 10px;
+}
+
+.status-item.clickable {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.status-item.clickable:hover {
+  background-color: #eef4ff;
+}
+
+.upvote-count {
+  color: #e07b39;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.status-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-height: 80px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  align-self: flex-start;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.submit-btn:hover {
+  background-color: #357abd;
 }
 
 .status-content {

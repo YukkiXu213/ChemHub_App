@@ -6,7 +6,7 @@ import '../styling/NavBar.css'; // 导入样式
 const NavBar = ({ isLoggedIn, username, onLogout }) => {
   return (
     <nav className="navbar">
-      <h1>MyApp</h1>
+      <h1 className="navbar-brand">ChemHub</h1>
       <div className="navbar-links">
         <Link to="/">Home</Link>
         <Link to="/user">User Page</Link>

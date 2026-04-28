@@ -6,6 +6,7 @@ import UserPage from './pages/UserPage';
 import Homepage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/SignUpPage';
+import PostPage from './pages/PostPage';
 import StatusProvider from './component/StatusContext';
 import './styling/App.css';
 
@@ -41,6 +42,7 @@ function App() {
               element={<LoginPage setIsLoggedIn={setIsLoggedIn} setUsername={setUsername} />}
             />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/posts/:id" element={<PostPage />} />
           </Routes>
         </div>
         <Footer />

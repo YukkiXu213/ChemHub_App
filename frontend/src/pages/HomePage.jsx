@@ -1,56 +1,83 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../styling/HomePage.css';
 
 const Homepage = () => {
-  const [statuses, setStatuses] = useState([]);
+  const [posts, setPosts] = useState([]);
   const [error, setError] = useState('');
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [search, setSearch] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchStatuses = async () => {
+    const fetchPosts = async () => {
       try {
-        const response = await fetch('/api/statuses', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('token')}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch statuses. Please log in again.');
-        }
-
+        const response = await fetch('/api/statuses');
+        if (!response.ok) throw new Error('Failed to fetch posts.');
         const data = await response.json();
-        setStatuses(data);
+        setPosts(data);
       } catch (err) {
-        console.error('Error fetching statuses:', err);
         setError(err.message);
-        setStatuses([]);
       }
     };
-
-    fetchStatuses();
+    fetchPosts();
   }, []);
+
+  const filtered = posts
+    .filter((p) => p.title.toLowerCase().includes(search.toLowerCase()))
+    .sort((a, b) => {
+      if (sortBy === 'upvotes') return b.upvotes - a.upvotes;
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
 
   return (
     <div className="homepage-container">
-      <h2 className="homepage-header">Latest Updates</h2>
+      <h2 className="homepage-header">ChemHub Feed</h2>
+
+      <div className="feed-controls">
+        <input
+          className="search-input"
+          type="text"
+          placeholder="Search by title..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <div className="sort-buttons">
+          <span>Sort by:</span>
+          <button
+            className={sortBy === 'createdAt' ? 'sort-btn active' : 'sort-btn'}
+            onClick={() => setSortBy('createdAt')}
+          >
+            Newest
+          </button>
+          <button
+            className={sortBy === 'upvotes' ? 'sort-btn active' : 'sort-btn'}
+            onClick={() => setSortBy('upvotes')}
+          >
+            Top
+          </button>
+        </div>
+      </div>
+
       {error && <p className="error-message">{error}</p>}
+
       <ul className="status-list">
-        {statuses.length > 0 ? (
-          statuses.map((status) => (
-            <li key={status._id} className="status-item">
-              <div className="status-item-header">
-                <strong>{status.userId?.username || 'Unknown User'}</strong>
-                <small>{new Date(status.createdAt).toLocaleString()}</small>
-              </div>
-              <div className="status-item-content">
-                {status.content}
+        {filtered.length > 0 ? (
+          filtered.map((post) => (
+            <li
+              key={post._id}
+              className="status-item clickable"
+              onClick={() => navigate(`/posts/${post._id}`)}
+            >
+              <div className="post-title">{post.title}</div>
+              <div className="post-meta">
+                <span>{new Date(post.createdAt).toLocaleString()}</span>
+                <span className="upvote-count">▲ {post.upvotes}</span>
               </div>
             </li>
           ))
         ) : (
-          <p className="no-statuses">No statuses available.</p>
+          <p className="no-statuses">No posts found.</p>
         )}
       </ul>
     </div>
